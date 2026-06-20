@@ -1,0 +1,182 @@
+/* ============================================
+   CHAMA'S SECRET — ANIMATION KEYFRAMES
+   ============================================ */
+
+/* ── Fade & Slide Entrances ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(50px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeRight {
+  from { opacity: 0; transform: translateX(-50px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes scaleInSpring {
+  0%   { opacity: 0; transform: scale(0.8); }
+  70%  { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ── Loader / Intro ── */
+@keyframes loaderFadeOut {
+  0%   { opacity: 1; }
+  100% { opacity: 0; pointer-events: none; }
+}
+@keyframes logoReveal {
+  0%   { opacity: 0; letter-spacing: 1.5em; transform: scale(0.8); }
+  60%  { opacity: 1; letter-spacing: 0.3em; transform: scale(1); }
+  100% { opacity: 1; letter-spacing: 0.25em; transform: scale(1); }
+}
+@keyframes loaderLineGrow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes progressFill {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+/* ── Floating ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-20px); }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-14px) rotate(1.5deg); }
+  66%       { transform: translateY(-7px) rotate(-1deg); }
+}
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+/* ── Glow / Pulse ── */
+@keyframes pulseGold {
+  0%, 100% { box-shadow: 0 0 12px rgba(212,175,55,0.3); }
+  50%       { box-shadow: 0 0 40px rgba(212,175,55,0.7), 0 0 80px rgba(212,175,55,0.25); }
+}
+@keyframes glowOrb {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50%       { opacity: 0.70; transform: scale(1.12); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* ── Rotation ── */
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes rotateReverse {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+
+/* ── Scroll Indicator ── */
+@keyframes scrollDot {
+  0%   { transform: translateY(0); opacity: 1; }
+  70%  { transform: translateY(14px); opacity: 0; }
+  71%  { transform: translateY(0); opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* ── Background ── */
+@keyframes bgDrift {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  33%       { transform: translate(-25px, 18px) scale(1.06); }
+  66%       { transform: translate(18px, -22px) scale(0.97); }
+}
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Card Hover ── */
+@keyframes cardEntrance {
+  from { opacity: 0; transform: translateY(60px) rotateX(-10deg); }
+  to   { opacity: 1; transform: translateY(0) rotateX(0); }
+}
+
+/* ── Line Draw ── */
+@keyframes lineDraw {
+  from { transform: scaleX(0); transform-origin: left; }
+  to   { transform: scaleX(1); transform-origin: left; }
+}
+
+/* ────────────────────────────────────────
+   SCROLL REVEAL UTILITY CLASSES
+   Used by IntersectionObserver in JS
+   ──────────────────────────────────────── */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(44px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-54px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+.reveal-left.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(54px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+.reveal-right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.88);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-spring);
+}
+.reveal-scale.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Stagger children */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+.stagger-children.is-visible > *:nth-child(1) { opacity:1; transform:translateY(0); transition-delay:  0ms; }
+.stagger-children.is-visible > *:nth-child(2) { opacity:1; transform:translateY(0); transition-delay:100ms; }
+.stagger-children.is-visible > *:nth-child(3) { opacity:1; transform:translateY(0); transition-delay:200ms; }
+.stagger-children.is-visible > *:nth-child(4) { opacity:1; transform:translateY(0); transition-delay:300ms; }
+.stagger-children.is-visible > *:nth-child(5) { opacity:1; transform:translateY(0); transition-delay:400ms; }
+.stagger-children.is-visible > *:nth-child(6) { opacity:1; transform:translateY(0); transition-delay:500ms; }

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Chama's Secret | Our Story, Mission & Values</title>
+  <meta name="description" content="Discover the story behind Chama's Secret. A premium African haircare brand born from a deep love for African hair and a mission to redefine beauty standards." />
+  <link rel="canonical" href="https://chamassecret.com/about.html" />
+  <meta property="og:title" content="About Chama's Secret — Our African Haircare Story" />
+  <meta property="og:description" content="Born from African heritage. Formulated for African excellence. Discover our story." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/about.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+</head>
+<body>
+
+  <div class="loader" id="loader" role="status" aria-label="Loading">
+    <div class="loader__brand">Chama's <span>Secret</span></div>
+    <div class="loader__bar-track"><div class="loader__bar-fill"></div></div>
+  </div>
+
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Chama's <span>Secret</span></a>
+      <div class="nav__links">
+        <a href="index.html"    class="nav__link">Home</a>
+        <a href="about.html"   class="nav__link is-active">About</a>
+        <a href="products.html"class="nav__link">Products</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+      </div>
+      <a href="products.html" class="nav__cta">Shop Now</a>
+      <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav__mobile" id="mobileMenu" aria-hidden="true">
+    <a href="index.html"    class="nav__mobile-link">Home</a>
+    <a href="about.html"   class="nav__mobile-link">About</a>
+    <a href="products.html"class="nav__mobile-link">Products</a>
+    <a href="contact.html" class="nav__mobile-link">Contact</a>
+    <div class="nav__mobile-social">
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- ══ ABOUT HERO ══ -->
+  <header class="about-hero" aria-label="About page header">
+    <div class="container about-hero__inner">
+      <div class="section-label reveal">About Us</div>
+      <h1 class="section-title reveal" style="transition-delay:0.1s">
+        The African Beauty Brand<br/>That Understands Your <em>Hair</em>
+      </h1>
+      <p class="body-large about-hero__subtitle text-muted reveal" style="transition-delay:0.2s">
+        Born from African heritage. Formulated with science. Built for you.
+      </p>
+    </div>
+  </header>
+
+  <!-- ══ MISSION & VISION ══ -->
+  <section class="mission-vision" aria-label="Mission and vision">
+    <div class="container">
+      <div class="mission-vision__grid stagger-children">
+
+        <div class="mv-card">
+          <div class="mv-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="mv-card__label">Our Mission</div>
+          <h2 class="mv-card__title">Empowering African Women Through Premium Haircare</h2>
+          <p class="mv-card__text">To create world-class haircare products that celebrate and nurture the unique beauty of African hair — making luxury haircare accessible to every African woman, wherever she is in the world.</p>
+        </div>
+
+        <div class="mv-card">
+          <div class="mv-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <div class="mv-card__label">Our Vision</div>
+          <h2 class="mv-card__title">To Become Africa's Most Celebrated Haircare Brand</h2>
+          <p class="mv-card__text">We envision a world where African hair is celebrated globally — and where Chama's Secret is the premium brand that leads that revolution, setting new standards for beauty formulated in Africa, for the world.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ STORY ══ -->
+  <section class="about-story" aria-label="Brand story">
+    <div class="container">
+      <div class="about-story__inner">
+
+        <div class="about-story__image reveal-left">
+          <div class="about-story__img-box">
+            <div class="about-story__img-text">African<br/>Roots</div>
+          </div>
+          <div class="about-story__accent" aria-hidden="true">
+            <strong>5+</strong>
+            <span>Years of Excellence</span>
+          </div>
+        </div>
+
+        <div class="about-story__text-block reveal-right">
+          <div class="section-label">The Origin Story</div>
+          <h2 class="section-title">From Frustration To <em>Revolution</em></h2>
+          <div class="divider"></div>
+
+          <p class="about-story__text">
+            Chama's Secret was founded with one powerful question: why is it so hard to find premium haircare products that actually understand African hair?
+          </p>
+          <p class="about-story__text">
+            For too long, African women had to choose between generic drugstore products formulated for different hair types, or import expensive international brands that still didn't quite hit the mark. Our founder experienced this frustration firsthand, and decided to do something about it.
+          </p>
+
+          <div class="about-story__highlight">
+            <p>"I spent years trying every product on the market, only to be disappointed. So I decided to create the haircare range that African women deserve — one that truly understands us."</p>
+          </div>
+
+          <p class="about-story__text">
+            Working alongside cosmetic scientists and drawing from generations of African botanical wisdom, Chama's Secret was born — a brand that is unapologetically African, uncompromisingly premium, and undeniably effective.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ VALUES ══ -->
+  <section class="about-values" aria-label="Our values">
+    <div class="container">
+      <div class="about-values__header reveal">
+        <div class="section-label">What We Stand For</div>
+        <h2 class="section-title">Our Core <em>Values</em></h2>
+      </div>
+
+      <div class="values-grid stagger-children">
+
+        <div class="value-card">
+          <div class="value-card__number" aria-hidden="true">01</div>
+          <div class="value-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <h3 class="value-card__title">Authenticity</h3>
+          <p class="value-card__text">We never compromise on who we are. Every product is authentically African, created with honesty and integrity at its core.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-card__number" aria-hidden="true">02</div>
+          <div class="value-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M18 3a3 3 0 0 1 0 6 3 3 0 0 1 0-6zM6 14a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM18 14a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/>
+              <path d="M8.59 13.51l6.83-3.02M15.41 10.49l-6.82 3.02"/>
+            </svg>
+          </div>
+          <h3 class="value-card__title">Community</h3>
+          <p class="value-card__text">We build more than products — we build a sisterhood. Every purchase supports African women entrepreneurs and local ingredient sourcing communities.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-card__number" aria-hidden="true">03</div>
+          <div class="value-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <h3 class="value-card__title">Excellence</h3>
+          <p class="value-card__text">We hold ourselves to the highest international standards. Every formula is rigorously tested to deliver consistent, visible results.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-card__number" aria-hidden="true">04</div>
+          <div class="value-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <h3 class="value-card__title">Sustainability</h3>
+          <p class="value-card__text">We source ethically, produce responsibly, and package sustainably. Our commitment to the environment is as strong as our commitment to your hair.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-card__number" aria-hidden="true">05</div>
+          <div class="value-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <h3 class="value-card__title">Integrity</h3>
+          <p class="value-card__text">No harmful chemicals. No false promises. No shortcuts. We tell you exactly what's in our products and why — because you deserve that transparency.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-card__number" aria-hidden="true">06</div>
+          <div class="value-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <h3 class="value-card__title">Celebration</h3>
+          <p class="value-card__text">We celebrate African hair in all its glory — every coil, curl, and kink is beautiful. Our products are a love letter to the magnificent diversity of African hair.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOUNDER ══ -->
+  <section class="founder" aria-label="Founder section">
+    <div class="container">
+      <div class="founder__inner">
+
+        <div class="founder__image-wrap reveal-left">
+          <div class="founder__portrait">
+            <div class="founder__portrait-text">Founder &<br/>Visionary</div>
+          </div>
+          <div class="founder__frame" aria-hidden="true"></div>
+        </div>
+
+        <div class="reveal-right">
+          <div class="founder__role">Founder & CEO</div>
+          <h2 class="founder__name">Chama Nakashima</h2>
+          <blockquote class="founder__quote">
+            "I created Chama's Secret so that every African woman could experience luxury haircare that truly understands her crown."
+          </blockquote>
+          <p class="founder__bio">
+            A beauty entrepreneur and African hair advocate, Chama founded Chama's Secret after years of struggling to find haircare products that truly worked for her 4C hair. Armed with a background in cosmetic chemistry and an unshakeable passion for African beauty, she set out to create something extraordinary.
+          </p>
+          <p class="founder__bio">
+            Drawing from the rich tradition of African botanical remedies passed down through generations, combined with cutting-edge cosmetic science, she developed formulations that deliver real, visible results — without compromising on the values of natural beauty and African identity.
+          </p>
+          <div class="founder__credentials stagger-children">
+            <span class="founder__cred">Cosmetic Chemist</span>
+            <span class="founder__cred">Hair Texture Expert</span>
+            <span class="founder__cred">Pan-African Advocate</span>
+            <span class="founder__cred">Beauty Entrepreneur</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TIMELINE ══ -->
+  <section class="timeline-section" aria-label="Company timeline">
+    <div class="container">
+      <div class="timeline-section__header reveal">
+        <div class="section-label">Our Journey</div>
+        <h2 class="section-title">Milestones That <em>Define Us</em></h2>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+          <div class="timeline-item__content">
+            <div class="timeline-item__year">2019</div>
+            <h3 class="timeline-item__title">The Beginning</h3>
+            <p class="timeline-item__text">Chama begins formulating in her kitchen, driven by frustration with the lack of suitable African haircare products on the market.</p>
+          </div>
+          <div class="timeline-item__center">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-item__spacer"></div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-item__spacer"></div>
+          <div class="timeline-item__center">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-item__content">
+            <div class="timeline-item__year">2020</div>
+            <h3 class="timeline-item__title">First Formula Perfected</h3>
+            <p class="timeline-item__text">After months of testing with a group of 50 women, the Hair Growth Formula is finalized. The results are undeniable.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-item__content">
+            <div class="timeline-item__year">2021</div>
+            <h3 class="timeline-item__title">Official Launch</h3>
+            <p class="timeline-item__text">Chama's Secret officially launches with 3 products. Within the first month, 500 units sell out. The movement begins.</p>
+          </div>
+          <div class="timeline-item__center">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-item__spacer"></div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-item__spacer"></div>
+          <div class="timeline-item__center">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-item__content">
+            <div class="timeline-item__year">2023</div>
+            <h3 class="timeline-item__title">15,000+ Happy Customers</h3>
+            <p class="timeline-item__text">Word-of-mouth growth sees Chama's Secret reach customers across Africa, the UK, and the diaspora worldwide.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-item__content">
+            <div class="timeline-item__year">2024</div>
+            <h3 class="timeline-item__title">Premium Rebrand</h3>
+            <p class="timeline-item__text">Chama's Secret evolves into a full luxury brand experience, setting a new standard for premium African beauty globally.</p>
+          </div>
+          <div class="timeline-item__center">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-item__spacer"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand-name">Chama's <span>Secret</span></div>
+          <p class="footer__tagline">Premium African haircare formulated for growth, moisture and confidence.</p>
+          <div class="footer__social">
+            <a href="#" class="footer__social-link" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="TikTok">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.77 0A2.89 2.89 0 0 1 9.49 13V9a6.29 6.29 0 0 0-.79-.05 6.34 6.34 0 0 0 0 12.68 6.34 6.34 0 0 0 6.34-6.34V8.96a8.19 8.19 0 0 0 4.79 1.53V7.04a4.85 4.85 0 0 1-1.03-.35z"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+          </div>
+        </div>
+        <nav aria-label="Footer links">
+          <div class="footer__heading">Quick Links</div>
+          <ul class="footer__links">
+            <li><a href="index.html"    class="footer__link">Home</a></li>
+            <li><a href="about.html"   class="footer__link">About Us</a></li>
+            <li><a href="products.html"class="footer__link">Products</a></li>
+            <li><a href="contact.html" class="footer__link">Contact</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer products">
+          <div class="footer__heading">Products</div>
+          <ul class="footer__links">
+            <li><a href="products.html" class="footer__link">Hair Growth Formula</a></li>
+            <li><a href="products.html" class="footer__link">Luxury Hair Wash</a></li>
+            <li><a href="products.html" class="footer__link">Hair Moisturizer</a></li>
+            <li><a href="products.html" class="footer__link">Signature Blend</a></li>
+          </ul>
+        </nav>
+        <div class="footer__newsletter">
+          <div class="footer__heading">Stay Connected</div>
+          <p>Be the first to know about new launches and secrets.</p>
+          <form class="footer__form" id="footerNewsletterForm" novalidate>
+            <input type="email" class="footer__input" placeholder="Your email address" aria-label="Email" required />
+            <button type="submit" class="footer__submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; <span id="footerYear"></span> Chama's Secret. All rights reserved.</p>
+        <nav class="footer__legal" aria-label="Legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/+27000000000" class="wa-float" aria-label="WhatsApp" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+  </a>
+
+  <script src="js/analytics.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

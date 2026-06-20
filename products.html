@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — Chama's Secret | Premium African Haircare Collection</title>
+  <meta name="description" content="Shop Chama's Secret premium African haircare collection. Hair Growth Formula, Luxury Hair Wash, Hair Moisturizer and more. Formulated for African hair." />
+  <link rel="canonical" href="https://chamassecret.com/products.html" />
+  <meta property="og:title" content="Chama's Secret — Premium African Haircare Products" />
+  <meta property="og:description" content="Shop our premium African haircare collection formulated for growth, moisture and confidence." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/products.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+</head>
+<body>
+
+  <div class="loader" id="loader" role="status"><div class="loader__brand">Chama's <span>Secret</span></div><div class="loader__bar-track"><div class="loader__bar-fill"></div></div></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Chama's <span>Secret</span></a>
+      <div class="nav__links">
+        <a href="index.html"    class="nav__link">Home</a>
+        <a href="about.html"   class="nav__link">About</a>
+        <a href="products.html"class="nav__link is-active">Products</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+      </div>
+      <a href="products.html" class="nav__cta">Shop Now</a>
+      <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav__mobile" id="mobileMenu" aria-hidden="true">
+    <a href="index.html"    class="nav__mobile-link">Home</a>
+    <a href="about.html"   class="nav__mobile-link">About</a>
+    <a href="products.html"class="nav__mobile-link">Products</a>
+    <a href="contact.html" class="nav__mobile-link">Contact</a>
+    <div class="nav__mobile-social"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">WhatsApp</a></div>
+  </div>
+
+  <!-- ══ PRODUCTS HERO ══ -->
+  <header class="products-hero" aria-label="Products page header">
+    <div class="container products-hero__inner">
+      <div class="section-label reveal">The Collection</div>
+      <h1 class="section-title reveal" style="transition-delay:0.1s">Premium <em>Haircare</em> For African Excellence</h1>
+      <p class="body-large text-muted reveal" style="max-width:520px; margin-inline:auto; transition-delay:0.2s">
+        Each formula is a masterwork of African botanical wisdom and modern cosmetic science.
+      </p>
+    </div>
+  </header>
+
+  <!-- ══ FILTER BAR ══ -->
+  <div class="products-filter" role="toolbar" aria-label="Product filters">
+    <div class="container">
+      <div class="products-filter__inner">
+        <button class="filter-btn is-active" data-filter="all">All Products</button>
+        <button class="filter-btn" data-filter="growth">Hair Growth</button>
+        <button class="filter-btn" data-filter="cleansing">Cleansing</button>
+        <button class="filter-btn" data-filter="moisture">Moisture</button>
+        <button class="filter-btn" data-filter="coming">Coming Soon</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FULL PRODUCTS GRID ══ -->
+  <main class="products-full" aria-label="Product listing">
+    <div class="container">
+      <div class="products-full__grid" id="productsGrid">
+
+        <!-- Product 1: Hair Growth Formula -->
+        <article class="product-full-card stagger-children" data-product="growth" data-category="growth">
+          <div class="product-full-card__visual">
+            <div class="product-full-card__glow" aria-hidden="true"></div>
+            <span class="product-full-card__badge product-full-card__badge--bestseller">Best Seller</span>
+            <div class="product-full-card__icon-outer">
+              <div class="product-full-card__icon-ring">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 22V12M12 12C12 7 8 4 4 4M12 12C12 7 16 4 20 4"/>
+                  <path d="M8 8c0 0 2 2 4 2M16 8c0 0-2 2-4 2"/>
+                </svg>
+              </div>
+              <span class="product-full-card__visual-label">Hair Growth</span>
+            </div>
+          </div>
+          <div class="product-full-card__body">
+            <div class="product-full-card__category">Growth Treatment</div>
+            <h2 class="product-full-card__name">Hair Growth Formula</h2>
+            <p class="product-full-card__tagline">The formula that started it all.</p>
+            <p class="product-full-card__desc">Our flagship formula is a potent blend of African botanicals scientifically proven to stimulate hair follicles, reduce breakage, and promote noticeably thicker, longer hair within 6–8 weeks of consistent use.</p>
+            <div class="product-full-card__ingredients">
+              <span class="ingredient-pill">Baobab Oil</span>
+              <span class="ingredient-pill">Rosemary Extract</span>
+              <span class="ingredient-pill">Black Castor Oil</span>
+              <span class="ingredient-pill">Moringa</span>
+              <span class="ingredient-pill">Aloe Vera</span>
+            </div>
+            <ul class="product-full-card__benefits" aria-label="Product benefits">
+              <li class="product-benefit">Stimulates follicle activity for faster growth</li>
+              <li class="product-benefit">Reduces hair breakage by up to 85%</li>
+              <li class="product-benefit">Thickens each hair strand from root to tip</li>
+              <li class="product-benefit">Restores and strengthens damaged edges</li>
+            </ul>
+            <div class="product-full-card__footer">
+              <div class="product-full-card__price-wrap">
+                <div class="product-full-card__price">R 349</div>
+                <div class="product-full-card__price-note">150ml · Free shipping over R500</div>
+              </div>
+              <div class="product-full-card__actions">
+                <button class="btn-wishlist" aria-label="Add to wishlist">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+                <a href="contact.html" class="btn btn--primary">Order Now</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 2: Hair Wash -->
+        <article class="product-full-card stagger-children" data-product="wash" data-category="cleansing">
+          <div class="product-full-card__visual">
+            <div class="product-full-card__glow" aria-hidden="true"></div>
+            <span class="product-full-card__badge product-full-card__badge--new">New Formula</span>
+            <div class="product-full-card__icon-outer">
+              <div class="product-full-card__icon-ring">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2L8 8H4l4 4-1.5 5.5L12 15l5.5 2.5L16 12l4-4h-4z"/>
+                </svg>
+              </div>
+              <span class="product-full-card__visual-label">Luxury Cleansing</span>
+            </div>
+          </div>
+          <div class="product-full-card__body">
+            <div class="product-full-card__category">Cleansing</div>
+            <h2 class="product-full-card__name">Luxury Hair Wash</h2>
+            <p class="product-full-card__tagline">Clean. Nourished. Transformed.</p>
+            <p class="product-full-card__desc">A revolutionary sulfate-free cleanser that gently removes buildup without stripping your hair's natural oils. Enriched with shea butter and baobab oil, it leaves your scalp balanced and your strands silky soft.</p>
+            <div class="product-full-card__ingredients">
+              <span class="ingredient-pill">Shea Butter</span>
+              <span class="ingredient-pill">Baobab Oil</span>
+              <span class="ingredient-pill">Tea Tree Oil</span>
+              <span class="ingredient-pill">Aloe Vera</span>
+              <span class="ingredient-pill">Vitamin E</span>
+            </div>
+            <ul class="product-full-card__benefits" aria-label="Product benefits">
+              <li class="product-benefit">Sulfate-free gentle cleansing formula</li>
+              <li class="product-benefit">Balances scalp pH and reduces dandruff</li>
+              <li class="product-benefit">Retains natural moisture while cleansing</li>
+              <li class="product-benefit">Safe for color-treated and relaxed hair</li>
+            </ul>
+            <div class="product-full-card__footer">
+              <div class="product-full-card__price-wrap">
+                <div class="product-full-card__price">R 279</div>
+                <div class="product-full-card__price-note">250ml · Free shipping over R500</div>
+              </div>
+              <div class="product-full-card__actions">
+                <button class="btn-wishlist" aria-label="Add to wishlist">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+                <a href="contact.html" class="btn btn--primary">Order Now</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 3: Hair Moisturizer -->
+        <article class="product-full-card stagger-children" data-product="moisture" data-category="moisture">
+          <div class="product-full-card__visual">
+            <div class="product-full-card__glow" aria-hidden="true"></div>
+            <span class="product-full-card__badge product-full-card__badge--bestseller">Top Rated</span>
+            <div class="product-full-card__icon-outer">
+              <div class="product-full-card__icon-ring">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                </svg>
+              </div>
+              <span class="product-full-card__visual-label">Deep Moisture</span>
+            </div>
+          </div>
+          <div class="product-full-card__body">
+            <div class="product-full-card__category">Moisture Therapy</div>
+            <h2 class="product-full-card__name">Hair Moisturizer</h2>
+            <p class="product-full-card__tagline">72-hour moisture. Every single time.</p>
+            <p class="product-full-card__desc">Our deep moisture therapy penetrates every strand to restore elasticity and seal in hydration for up to 72 hours. Perfect for 4A–4C hair types that struggle with chronic dryness and breakage.</p>
+            <div class="product-full-card__ingredients">
+              <span class="ingredient-pill">Shea Butter</span>
+              <span class="ingredient-pill">Argan Oil</span>
+              <span class="ingredient-pill">Jojoba Oil</span>
+              <span class="ingredient-pill">Coconut Milk</span>
+              <span class="ingredient-pill">Keratin</span>
+            </div>
+            <ul class="product-full-card__benefits" aria-label="Product benefits">
+              <li class="product-benefit">72-hour moisture retention technology</li>
+              <li class="product-benefit">Restores elasticity to brittle, dry strands</li>
+              <li class="product-benefit">Defines and enhances natural curl pattern</li>
+              <li class="product-benefit">Reduces frizz and seals split ends</li>
+            </ul>
+            <div class="product-full-card__footer">
+              <div class="product-full-card__price-wrap">
+                <div class="product-full-card__price">R 299</div>
+                <div class="product-full-card__price-note">200ml · Free shipping over R500</div>
+              </div>
+              <div class="product-full-card__actions">
+                <button class="btn-wishlist" aria-label="Add to wishlist">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+                <a href="contact.html" class="btn btn--primary">Order Now</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 4: Signature Blend Coming Soon -->
+        <article class="product-full-card stagger-children" data-product="future" data-category="coming">
+          <div class="product-full-card__visual">
+            <div class="product-full-card__glow" aria-hidden="true"></div>
+            <span class="product-full-card__badge product-full-card__badge--coming">Coming Soon</span>
+            <div class="product-full-card__icon-outer">
+              <div class="product-full-card__icon-ring">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 8v4l3 3"/>
+                </svg>
+              </div>
+              <span class="product-full-card__visual-label">Signature Blend</span>
+            </div>
+          </div>
+          <div class="product-full-card__body">
+            <div class="product-full-card__category">New Formula</div>
+            <h2 class="product-full-card__name">Signature Blend</h2>
+            <p class="product-full-card__tagline">Something extraordinary is coming.</p>
+            <p class="product-full-card__desc">We've been working in our labs on the most powerful African haircare formula ever created. Drawing from rare botanical ingredients found across the continent, this will be our most advanced formula yet.</p>
+            <div class="product-full-card__ingredients">
+              <span class="ingredient-pill">Marula Oil</span>
+              <span class="ingredient-pill">Rooibos</span>
+              <span class="ingredient-pill">Buchu Extract</span>
+              <span class="ingredient-pill">Manketti</span>
+              <span class="ingredient-pill">+ More</span>
+            </div>
+            <ul class="product-full-card__benefits" aria-label="Expected benefits">
+              <li class="product-benefit">Revolutionary multi-action formula</li>
+              <li class="product-benefit">Targets growth, moisture and strength simultaneously</li>
+              <li class="product-benefit">Contains 14 rare African botanicals</li>
+              <li class="product-benefit">Zero compromise on results</li>
+            </ul>
+            <div class="product-full-card__footer">
+              <div class="product-full-card__price-wrap">
+                <div class="product-full-card__price" style="font-size:1.3rem; color:var(--white-40)">Launching Soon</div>
+                <div class="product-full-card__price-note">Join the waitlist for early access</div>
+              </div>
+              <div class="product-full-card__actions">
+                <a href="contact.html" class="btn btn--ghost">Notify Me</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ══ INGREDIENTS SPOTLIGHT ══ -->
+  <section class="ingredients-spotlight" aria-label="Key ingredients">
+    <div class="container">
+      <div class="ingredients-spotlight__header reveal">
+        <div class="section-label">The Source</div>
+        <h2 class="section-title">Africa's Most Powerful <em>Botanicals</em></h2>
+        <p class="body-large text-muted" style="max-width:500px; margin:1rem auto 0">Every ingredient is ethically sourced from Africa's most biodiverse regions.</p>
+      </div>
+
+      <div class="ingredients-grid stagger-children">
+        <div class="ingredient-card">
+          <span class="ingredient-card__emoji" role="img" aria-label="Baobab">🌴</span>
+          <div class="ingredient-card__name">Baobab Oil</div>
+          <div class="ingredient-card__origin">West & East Africa</div>
+          <p class="ingredient-card__benefit">Rich in Omega 3, 6, and 9 fatty acids — deeply nourishes and strengthens hair from root to tip.</p>
+        </div>
+        <div class="ingredient-card">
+          <span class="ingredient-card__emoji" role="img" aria-label="Shea">🌰</span>
+          <div class="ingredient-card__name">Shea Butter</div>
+          <div class="ingredient-card__origin">West Africa</div>
+          <p class="ingredient-card__benefit">A legendary African moisturizer that seals in hydration and protects against environmental damage.</p>
+        </div>
+        <div class="ingredient-card">
+          <span class="ingredient-card__emoji" role="img" aria-label="Moringa">🌿</span>
+          <div class="ingredient-card__name">Moringa</div>
+          <div class="ingredient-card__origin">Sub-Saharan Africa</div>
+          <p class="ingredient-card__benefit">Known as the "miracle tree" — loaded with vitamins and amino acids that stimulate hair growth.</p>
+        </div>
+        <div class="ingredient-card">
+          <span class="ingredient-card__emoji" role="img" aria-label="Black Castor">✨</span>
+          <div class="ingredient-card__name">Black Castor Oil</div>
+          <div class="ingredient-card__origin">Jamaica / Africa</div>
+          <p class="ingredient-card__benefit">Time-tested hair growth accelerator that thickens strands and revitalizes dormant follicles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ HOW IT WORKS ══ -->
+  <section class="how-it-works" aria-label="How to use">
+    <div class="container">
+      <div class="how-it-works__header reveal">
+        <div class="section-label">Your Ritual</div>
+        <h2 class="section-title">The Chama's Secret <em>Method</em></h2>
+      </div>
+
+      <div class="steps-grid stagger-children">
+        <div class="step-card">
+          <div class="step-card__number" aria-hidden="true">01</div>
+          <h3 class="step-card__title">Cleanse</h3>
+          <p class="step-card__text">Begin with our Luxury Hair Wash to gently remove buildup while nourishing your scalp. Massage in for 2 minutes.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-card__number" aria-hidden="true">02</div>
+          <h3 class="step-card__title">Treat</h3>
+          <p class="step-card__text">Apply the Hair Growth Formula directly to your scalp in sections. Massage for 5 minutes to stimulate circulation.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-card__number" aria-hidden="true">03</div>
+          <h3 class="step-card__title">Moisturize</h3>
+          <p class="step-card__text">Work the Hair Moisturizer through damp strands from mid-length to tips, sealing in hydration for up to 72 hours.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-card__number" aria-hidden="true">04</div>
+          <h3 class="step-card__title">Reveal</h3>
+          <p class="step-card__text">Repeat your ritual consistently. Within 4–6 weeks, experience the transformation your hair has been waiting for.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand-name">Chama's <span>Secret</span></div>
+          <p class="footer__tagline">Premium African haircare formulated for growth, moisture and confidence.</p>
+          <div class="footer__social">
+            <a href="#" class="footer__social-link" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/></svg></a>
+            <a href="#" class="footer__social-link" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.77 0 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9a6.34 6.34 0 0 0 0 12.68 6.34 6.34 0 0 0 6.34-6.34V9a8.19 8.19 0 0 0 4.79 1.53V7.04a4.85 4.85 0 0 1-1.03-.35z"/></svg></a>
+            <a href="#" class="footer__social-link" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          </div>
+        </div>
+        <nav aria-label="Footer quick links"><div class="footer__heading">Quick Links</div><ul class="footer__links"><li><a href="index.html" class="footer__link">Home</a></li><li><a href="about.html" class="footer__link">About Us</a></li><li><a href="products.html" class="footer__link">Products</a></li><li><a href="contact.html" class="footer__link">Contact</a></li></ul></nav>
+        <nav aria-label="Footer products"><div class="footer__heading">Products</div><ul class="footer__links"><li><a href="products.html" class="footer__link">Hair Growth Formula</a></li><li><a href="products.html" class="footer__link">Luxury Hair Wash</a></li><li><a href="products.html" class="footer__link">Hair Moisturizer</a></li><li><a href="products.html" class="footer__link">Signature Blend</a></li></ul></nav>
+        <div class="footer__newsletter"><div class="footer__heading">Stay Connected</div><p>Be the first to know about new launches and secrets.</p><form class="footer__form" id="footerNewsletterForm" novalidate><input type="email" class="footer__input" placeholder="Your email address" aria-label="Email" required /><button type="submit" class="footer__submit">Subscribe</button></form></div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; <span id="footerYear"></span> Chama's Secret. All rights reserved.</p>
+        <nav class="footer__legal" aria-label="Legal"><a href="#">Privacy Policy</a><a href="#">Terms & Conditions</a></nav>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/+27000000000" class="wa-float" aria-label="WhatsApp" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+  </a>
+
+  <script src="js/analytics.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

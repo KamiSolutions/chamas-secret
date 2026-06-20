@@ -1,0 +1,508 @@
+/* ============================================
+   CHAMA'S SECRET — PRODUCTS PAGE STYLES
+   ============================================ */
+
+/* ── Products Hero ── */
+.products-hero {
+  padding-top: calc(var(--nav-height) + 5rem);
+  padding-bottom: 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.products-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 0%, var(--gold-08, rgba(212,175,55,0.08)), transparent);
+}
+
+.products-hero__inner { position: relative; z-index: 1; }
+
+/* ── Filter Bar ── */
+.products-filter {
+  padding: 2rem 0;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--white-05);
+  position: sticky;
+  top: var(--nav-height);
+  z-index: var(--z-sticky);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  background: var(--glass-bg-md);
+}
+
+.products-filter__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--white-10);
+  border-radius: var(--r-full);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--white-60);
+  cursor: none;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+.filter-btn:hover {
+  border-color: var(--gold-30);
+  color: var(--gold);
+}
+
+.filter-btn.is-active {
+  background: var(--grad-gold);
+  color: var(--black);
+  border-color: transparent;
+  box-shadow: var(--glow-gold);
+}
+
+/* ── Products Full Grid ── */
+.products-full {
+  padding-block: var(--section-py);
+  background: var(--bg);
+}
+
+.products-full__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+/* ── Full Product Card ── */
+.product-full-card {
+  background: var(--grad-card);
+  border: 1px solid var(--white-05);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  transition: all 0.5s var(--ease-out);
+  cursor: none;
+}
+
+.product-full-card:hover {
+  border-color: var(--gold-30);
+  box-shadow: var(--glow-gold-md), var(--shadow-lg);
+  transform: translateY(-8px);
+}
+
+.product-full-card__visual {
+  height: 300px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Unique visual per product */
+.product-full-card[data-product="growth"] .product-full-card__visual {
+  background: linear-gradient(160deg, #080500, #1a1000, #2e1e00);
+}
+.product-full-card[data-product="wash"] .product-full-card__visual {
+  background: linear-gradient(160deg, #030810, #070f1a, #0a1224);
+}
+.product-full-card[data-product="moisture"] .product-full-card__visual {
+  background: linear-gradient(160deg, #100800, #1e1000, #2c1800);
+}
+.product-full-card[data-product="future"] .product-full-card__visual {
+  background: linear-gradient(160deg, #080010, #10001a, #180028);
+}
+
+.product-full-card__glow {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  filter: blur(50px);
+  animation: glowOrb 5s ease-in-out infinite;
+}
+
+.product-full-card[data-product="growth"]  .product-full-card__glow { background: rgba(212,175,55,0.35); }
+.product-full-card[data-product="wash"]    .product-full-card__glow { background: rgba(55,150,212,0.25); }
+.product-full-card[data-product="moisture"].product-full-card__glow { background: rgba(245,220,180,0.25); }
+.product-full-card[data-product="future"]  .product-full-card__glow { background: rgba(180,80,255,0.25); }
+
+.product-full-card__icon-outer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.product-full-card__icon-ring {
+  width: 110px;
+  height: 110px;
+  border: 1.5px solid var(--gold-40, rgba(212,175,55,0.4));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.5s var(--ease-spring);
+}
+
+.product-full-card:hover .product-full-card__icon-ring {
+  transform: scale(1.12);
+}
+
+.product-full-card__icon-ring::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--gold-20);
+  border-radius: 50%;
+}
+
+.product-full-card__icon-ring svg {
+  width: 44px;
+  height: 44px;
+  stroke: var(--gold);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.product-full-card__visual-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-80);
+}
+
+.product-full-card__badge {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--r-full);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.product-full-card__badge--bestseller {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.product-full-card__badge--new {
+  background: var(--gold-20);
+  border: 1px solid var(--gold-50);
+  color: var(--gold);
+}
+
+.product-full-card__badge--coming {
+  background: rgba(180,80,255,0.2);
+  border: 1px solid rgba(180,80,255,0.4);
+  color: #c060ff;
+}
+
+.product-full-card__body {
+  padding: 2rem;
+}
+
+.product-full-card__category {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.product-full-card__name {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+
+.product-full-card__tagline {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--white-70);
+  margin-bottom: 1rem;
+}
+
+.product-full-card__desc {
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: var(--white-50);
+  margin-bottom: 1.5rem;
+}
+
+/* Ingredient pills */
+.product-full-card__ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.ingredient-pill {
+  padding: 0.3rem 0.85rem;
+  background: var(--white-03);
+  border: 1px solid var(--white-10);
+  border-radius: var(--r-full);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--white-70);
+  transition: all 0.3s ease;
+}
+
+.ingredient-pill:hover {
+  border-color: var(--gold-30);
+  color: var(--gold);
+  background: var(--gold-05);
+}
+
+/* Benefits list */
+.product-full-card__benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.product-benefit {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--white-70);
+}
+
+.product-benefit::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--gold-10);
+  border: 1px solid var(--gold-30);
+  flex-shrink: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4l2.5 2.5L9 1' stroke='%23D4AF37' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 10px;
+}
+
+.product-full-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--white-05);
+}
+
+.product-full-card__price-wrap {}
+
+.product-full-card__price {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.product-full-card__price-note {
+  font-size: 0.68rem;
+  color: var(--white-40);
+  margin-top: 0.25rem;
+}
+
+.product-full-card__actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn-wishlist {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--white-10);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: none;
+  transition: all 0.3s ease;
+  color: var(--white-50);
+}
+
+.btn-wishlist:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.btn-wishlist svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+/* ── Ingredients Spotlight ── */
+.ingredients-spotlight {
+  padding-block: var(--section-py);
+  background: var(--bg-secondary);
+}
+
+.ingredients-spotlight__header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.ingredients-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.ingredient-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.4s var(--ease-out);
+}
+
+.ingredient-card:hover {
+  border-color: var(--gold-30);
+  transform: translateY(-6px);
+  box-shadow: var(--glow-gold);
+}
+
+.ingredient-card__emoji {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.ingredient-card__name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+  color: var(--white);
+}
+
+.ingredient-card__origin {
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+.ingredient-card__benefit {
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: var(--white-50);
+}
+
+/* ── How It Works ── */
+.how-it-works {
+  padding-block: var(--section-py);
+  background: var(--bg);
+}
+
+.how-it-works__header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  position: relative;
+}
+
+.steps-grid::before {
+  content: '';
+  position: absolute;
+  top: 40px;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-30), transparent);
+}
+
+.step-card {
+  text-align: center;
+  padding: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.step-card__number {
+  width: 80px;
+  height: 80px;
+  background: var(--grad-card);
+  border: 1.5px solid var(--gold-30);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--gold);
+  transition: all 0.4s ease;
+}
+
+.step-card:hover .step-card__number {
+  background: var(--gold);
+  color: var(--black);
+  border-color: var(--gold);
+  box-shadow: var(--glow-gold);
+}
+
+.step-card__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-bottom: 0.6rem;
+}
+
+.step-card__text {
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--white-50);
+}
+
+/* ── Products Responsive ── */
+@media (max-width: 1100px) {
+  .products-full__grid { grid-template-columns: repeat(2, 1fr); }
+  .ingredients-grid    { grid-template-columns: repeat(2, 1fr); }
+  .steps-grid          { grid-template-columns: repeat(2, 1fr); }
+  .steps-grid::before  { display: none; }
+}
+
+@media (max-width: 768px) {
+  .products-full__grid { grid-template-columns: 1fr; }
+  .ingredients-grid    { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .ingredients-grid { grid-template-columns: 1fr; }
+  .steps-grid       { grid-template-columns: 1fr; }
+}
