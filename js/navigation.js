@@ -49,6 +49,10 @@ function initNavigation() {
 
   let isOpen = false;
 
+  const focusable = () => Array.from(
+    mobileMenu.querySelectorAll('a[href], button:not([disabled])')
+  );
+
   function openMenu() {
     isOpen = true;
     hamburger.classList.add('is-open');
@@ -56,6 +60,9 @@ function initNavigation() {
     hamburger.setAttribute('aria-expanded', 'true');
     mobileMenu.setAttribute('aria-hidden', 'false');
     document.body.classList.add('no-scroll');
+    // Move focus into the dialog.
+    const first = focusable()[0];
+    if (first) first.focus();
   }
 
   function closeMenu() {
@@ -65,6 +72,8 @@ function initNavigation() {
     hamburger.setAttribute('aria-expanded', 'false');
     mobileMenu.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('no-scroll');
+    // Return focus to the trigger.
+    hamburger.focus();
   }
 
   hamburger.addEventListener('click', () => {
@@ -76,9 +85,20 @@ function initNavigation() {
     link.addEventListener('click', closeMenu);
   });
 
-  // Close on Escape key
+  // Keyboard: Escape closes, Tab is trapped within the open menu.
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && isOpen) closeMenu();
+    if (!isOpen) return;
+    if (e.key === 'Escape') { closeMenu(); return; }
+    if (e.key === 'Tab') {
+      const items = focusable();
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    }
   });
 
   /* ── Active link highlighting ── */

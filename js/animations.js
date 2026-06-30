@@ -5,6 +5,9 @@
 
 'use strict';
 
+const reducedMotion =
+  window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /* ══════════════════════════════════════
    INTERSECTION OBSERVER REVEALS
    ══════════════════════════════════════ */
@@ -41,7 +44,7 @@ function initScrollReveals() {
    ══════════════════════════════════════ */
 
 function initGSAPAnimations() {
-  if (typeof gsap === 'undefined') return;
+  if (typeof gsap === 'undefined' || reducedMotion) return;
 
   // Register ScrollTrigger plugin
   if (typeof ScrollTrigger !== 'undefined') {
@@ -289,24 +292,22 @@ function initValueCards() {
 document.addEventListener('DOMContentLoaded', () => {
   initScrollReveals();
   initSectionLabels();
+
+  // Decorative / scroll-driven GSAP motion is skipped under reduced-motion.
+  if (reducedMotion) return;
+
   initBenefitCards();
   initFloatCards();
 
-  // GSAP animations run slightly after DOM to ensure GSAP is loaded
-  if (typeof gsap !== 'undefined') {
+  function runGSAP() {
+    if (typeof gsap === 'undefined') return;
     initGSAPAnimations();
     initStepCards();
     initIngredientCards();
     initValueCards();
-  } else {
-    // Retry once GSAP loads via defer
-    window.addEventListener('load', () => {
-      if (typeof gsap !== 'undefined') {
-        initGSAPAnimations();
-        initStepCards();
-        initIngredientCards();
-        initValueCards();
-      }
-    });
   }
+
+  // GSAP loads via defer — run now if ready, otherwise on window load.
+  if (typeof gsap !== 'undefined') runGSAP();
+  else window.addEventListener('load', runGSAP);
 });

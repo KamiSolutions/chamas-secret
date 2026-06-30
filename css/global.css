@@ -139,6 +139,61 @@ ul, ol {
   transform: translate(-50%, -50%) scale(0.75);
 }
 
+/* ── Restore native cursor on touch / coarse-pointer devices ──
+   The custom cursor is a desktop-only flourish. On touch screens
+   (and if JS fails) we must never leave users without a cursor. */
+@media (hover: none), (pointer: coarse) {
+  body, button, a, input, select, textarea, label,
+  [role="button"], .btn, .nav__cta, .product-card__btn,
+  .filter-btn, .faq-item__question, .testimonials__dot {
+    cursor: auto !important;
+  }
+  .btn, .nav__cta, .product-card__btn, .filter-btn,
+  [role="button"], button[type="submit"] {
+    cursor: pointer !important;
+  }
+  .cursor-dot, .cursor-ring { display: none !important; }
+}
+
+/* ── Visible keyboard focus (a11y) ──
+   The custom cursor hides the pointer, so a strong focus ring
+   is essential for keyboard users. */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ── Skip to content (a11y) ── */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 10000;
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--r-md);
+  transition: top 0.25s var(--ease-out);
+}
+.skip-link:focus {
+  top: 1rem;
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+
 /* ── Container ── */
 .container {
   max-width: var(--container-max);
@@ -347,26 +402,79 @@ section {
   bottom: 2rem;
   right: 2rem;
   z-index: var(--z-sticky);
-  width: 56px;
-  height: 56px;
+  width: 58px;
+  height: 58px;
   background: #25D366;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
-  transition: all 0.3s var(--ease-spring);
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-spring);
+  animation: waFloat 3.5s ease-in-out infinite;
+}
+
+/* Soft pulsing halo to draw the eye without shouting. */
+.wa-float::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #25D366;
+  z-index: -1;
+  animation: waPulse 2.6s ease-out infinite;
+}
+
+/* Tooltip label (desktop). */
+.wa-float::after {
+  content: 'Chat with us';
+  position: absolute;
+  right: calc(100% + 14px);
+  top: 50%;
+  transform: translateY(-50%) translateX(8px);
+  white-space: nowrap;
+  background: var(--bg-card);
+  color: var(--white);
+  border: 1px solid var(--glass-border);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--r-full);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+  box-shadow: var(--shadow-sm);
 }
 
 .wa-float:hover {
-  transform: scale(1.1) translateY(-3px);
+  transform: scale(1.08) translateY(-3px);
   box-shadow: 0 8px 32px rgba(37, 211, 102, 0.6);
+}
+.wa-float:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
 }
 
 .wa-float svg {
   width: 28px;
   height: 28px;
   fill: white;
+}
+
+@keyframes waFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+@keyframes waPulse {
+  0%   { transform: scale(1); opacity: 0.5; }
+  70%  { transform: scale(1.6); opacity: 0; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  .wa-float::after { display: none; }   /* no hover tooltip on touch */
+  .wa-float { bottom: 1.25rem; right: 1.25rem; }
 }
 
 /* ── Star Rating ── */
@@ -659,6 +767,18 @@ hr.gold {
   border-top: 1px solid var(--white-05);
   padding-top: 5rem;
   padding-bottom: 2.5rem;
+  position: relative;
+}
+
+/* Luxury gold hairline that fades in from the centre. */
+.footer::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 50%;
+  transform: translateX(-50%);
+  width: min(90%, 1100px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-50), transparent);
 }
 
 .footer__grid {
@@ -851,4 +971,37 @@ hr.gold {
   :root { --container-px: 1rem; }
   .btn { padding: 0.875rem 2rem; }
   .btn--lg { padding: 1rem 2.5rem; }
+}
+
+/* ════════════════════════════════
+   REDUCED MOTION
+   Respect users who prefer less motion: neutralise
+   transitions, infinite/scroll-driven animations and
+   smooth scrolling. JS (particles, GSAP, parallax,
+   custom cursor) also checks this preference.
+   ════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Keep reveal content visible (it relies on transitions to appear). */
+  .reveal, .reveal-left, .reveal-right, .reveal-scale,
+  .stagger-children, .stagger-children > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Hide the decorative custom cursor + particle layer. */
+  .cursor-dot, .cursor-ring { display: none !important; }
+  #particleCanvas { display: none !important; }
+
+  /* Stop ambient/looping motion. */
+  .hero__bg-ring, .hero__glow, .hero__float-card,
+  .loader__bar-fill, .loader__brand { animation: none !important; }
 }

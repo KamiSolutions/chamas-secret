@@ -6,6 +6,16 @@
 'use strict';
 
 /* ══════════════════════════════════════
+   ENVIRONMENT HELPERS
+   ══════════════════════════════════════ */
+
+const prefersReducedMotion =
+  window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const hasFinePointer =
+  window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+
+/* ══════════════════════════════════════
    LOADER
    ══════════════════════════════════════ */
 
@@ -16,16 +26,23 @@ function initLoader() {
   const onLoaded = () => {
     loader.classList.add('loaded');
     document.body.classList.remove('no-scroll');
-    setTimeout(() => { loader.style.display = 'none'; }, 900);
+    setTimeout(() => { loader.style.display = 'none'; }, 800);
   };
 
   document.body.classList.add('no-scroll');
 
+  // Hide promptly — just enough to let the brand reveal play, not an
+  // artificial wait. Reduced-motion users skip the hold entirely.
+  const hold = prefersReducedMotion ? 0 : 500;
+
   if (document.readyState === 'complete') {
-    setTimeout(onLoaded, 1800);
+    setTimeout(onLoaded, hold);
   } else {
-    window.addEventListener('load', () => setTimeout(onLoaded, 1800));
+    window.addEventListener('load', () => setTimeout(onLoaded, hold));
   }
+
+  // Safety net: never trap the user behind the loader.
+  setTimeout(onLoaded, 4000);
 }
 
 /* ══════════════════════════════════════
@@ -33,6 +50,9 @@ function initLoader() {
    ══════════════════════════════════════ */
 
 function initCursor() {
+  // Desktop-only flourish — skip on touch and when motion is reduced.
+  if (!hasFinePointer || prefersReducedMotion) return;
+
   const dot  = document.getElementById('cursorDot');
   const ring = document.getElementById('cursorRing');
   if (!dot || !ring) return;
@@ -93,6 +113,8 @@ function initCursor() {
    ══════════════════════════════════════ */
 
 function initParticles() {
+  if (prefersReducedMotion) return;     // no ambient motion for reduced-motion users
+
   const canvas = document.getElementById('particleCanvas');
   if (!canvas) return;
 
@@ -220,8 +242,21 @@ function initCarousel() {
     }
   });
 
+  // Pause auto-rotation on hover and keyboard focus (a11y).
+  const carousel = document.getElementById('testimonialCarousel');
+  if (carousel) {
+    carousel.addEventListener('mouseenter', stopAuto);
+    carousel.addEventListener('mouseleave', startAuto);
+    carousel.addEventListener('focusin', stopAuto);
+    carousel.addEventListener('focusout', startAuto);
+  }
+  // Announce slide changes politely.
+  const wrapper = track.closest('.testimonials__track-wrapper');
+  if (wrapper) wrapper.setAttribute('aria-live', 'polite');
+
+  // Honour reduced motion: no auto-rotation.
   goTo(0);
-  startAuto();
+  if (!prefersReducedMotion) startAuto();
 }
 
 /* ══════════════════════════════════════
@@ -302,8 +337,8 @@ function initForms() {
     });
   }
 
-  // Newsletter forms
-  document.querySelectorAll('#footerNewsletterForm').forEach(form => {
+  // Newsletter forms (footer + any [data-newsletter] form)
+  document.querySelectorAll('#footerNewsletterForm, [data-newsletter]').forEach(form => {
     form.addEventListener('submit', e => {
       e.preventDefault();
       const input = form.querySelector('input[type="email"]');
@@ -326,29 +361,32 @@ function initForms() {
    ══════════════════════════════════════ */
 
 function initFAQ() {
-  const faqList = document.getElementById('faqList');
-  if (!faqList) return;
+  // Supports any number of FAQ lists on a page (#faqList and/or .faq-list).
+  const lists = document.querySelectorAll('#faqList, .faq-list');
+  if (!lists.length) return;
 
-  faqList.querySelectorAll('.faq-item__question').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const item     = btn.closest('.faq-item');
-      const isOpen   = item.classList.contains('is-open');
-      const answer   = item.querySelector('.faq-item__answer');
+  lists.forEach(faqList => {
+    faqList.querySelectorAll('.faq-item__question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item   = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('is-open');
+        const answer = item.querySelector('.faq-item__answer');
 
-      // Close all
-      faqList.querySelectorAll('.faq-item').forEach(i => {
-        i.classList.remove('is-open');
-        i.querySelector('.faq-item__question').setAttribute('aria-expanded', 'false');
-        const a = i.querySelector('.faq-item__answer');
-        if (a) a.setAttribute('aria-hidden', 'true');
+        // Close all within this list
+        faqList.querySelectorAll('.faq-item').forEach(i => {
+          i.classList.remove('is-open');
+          i.querySelector('.faq-item__question').setAttribute('aria-expanded', 'false');
+          const a = i.querySelector('.faq-item__answer');
+          if (a) a.setAttribute('aria-hidden', 'true');
+        });
+
+        // Open clicked (if it was closed)
+        if (!isOpen) {
+          item.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+          if (answer) answer.setAttribute('aria-hidden', 'false');
+        }
       });
-
-      // Open clicked (if it was closed)
-      if (!isOpen) {
-        item.classList.add('is-open');
-        btn.setAttribute('aria-expanded', 'true');
-        if (answer) answer.setAttribute('aria-hidden', 'false');
-      }
     });
   });
 }
@@ -374,6 +412,8 @@ function initSmoothScroll() {
    ══════════════════════════════════════ */
 
 function initParallax() {
+  if (prefersReducedMotion) return;
+
   const hero = document.querySelector('.hero');
   if (!hero) return;
 
@@ -398,6 +438,8 @@ function initParallax() {
    ══════════════════════════════════════ */
 
 function initCardTilt() {
+  if (!hasFinePointer || prefersReducedMotion) return;  // pointer-driven 3D tilt
+
   const cards = document.querySelectorAll('.product-card, .product-full-card');
 
   cards.forEach(card => {
@@ -423,6 +465,32 @@ function initCardTilt() {
 }
 
 /* ══════════════════════════════════════
+   MAGNETIC BUTTONS
+   Premium pull-toward-cursor effect on [data-magnetic].
+   Desktop + motion-on only.
+   ══════════════════════════════════════ */
+
+function initMagnetic() {
+  if (!hasFinePointer || prefersReducedMotion) return;
+
+  document.querySelectorAll('[data-magnetic]').forEach(el => {
+    const strength = 0.35;
+    el.style.transition = 'transform 0.4s var(--ease-out)';
+
+    el.addEventListener('mousemove', e => {
+      const rect = el.getBoundingClientRect();
+      const x = e.clientX - (rect.left + rect.width / 2);
+      const y = e.clientY - (rect.top + rect.height / 2);
+      el.style.transform = `translate(${x * strength}px, ${y * strength}px)`;
+    });
+
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = '';
+    });
+  });
+}
+
+/* ══════════════════════════════════════
    INIT
    ══════════════════════════════════════ */
 
@@ -438,4 +506,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initSmoothScroll();
   initParallax();
   initCardTilt();
+  initMagnetic();
 });

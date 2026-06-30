@@ -202,6 +202,24 @@ function initOrderButtons() {
 }
 
 /* ══════════════════════════════════════
+   SHOP NOW (Yoco-ready checkout)
+   ══════════════════════════════════════ */
+
+function initShopButtons() {
+  document.querySelectorAll('[data-shop]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      const id = btn.dataset.shop;
+      if (window.ChamaPayments) {
+        window.ChamaPayments.checkout(id);
+      } else if (window.ChamaWhatsApp) {
+        window.ChamaWhatsApp.open();
+      }
+    });
+  });
+}
+
+/* ══════════════════════════════════════
    INIT
    ══════════════════════════════════════ */
 
@@ -210,4 +228,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initWishlist();
   initIngredientPills();
   initOrderButtons();
+  initShopButtons();
 });

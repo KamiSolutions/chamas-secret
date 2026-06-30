@@ -6,6 +6,7 @@
   <title>Contact — Chama's Secret | Get In Touch</title>
   <meta name="description" content="Contact Chama's Secret. We'd love to hear from you. Send us a message, reach out on WhatsApp, or find us on social media." />
   <link rel="canonical" href="https://chamassecret.com/contact.html" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <meta property="og:title" content="Contact Chama's Secret" />
   <meta property="og:description" content="Reach out to Chama's Secret. We're here to help with your haircare journey." />
 
@@ -23,6 +24,8 @@
 </head>
 <body>
 
+  <a href="#mainContent" class="skip-link">Skip to content</a>
+
   <div class="loader" id="loader" role="status"><div class="loader__brand">Chama's <span>Secret</span></div><div class="loader__bar-track"><div class="loader__bar-fill"></div></div></div>
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
@@ -34,6 +37,7 @@
         <a href="index.html"    class="nav__link">Home</a>
         <a href="about.html"   class="nav__link">About</a>
         <a href="products.html"class="nav__link">Products</a>
+        <a href="newsletter.html" class="nav__link">Newsletter</a>
         <a href="contact.html" class="nav__link is-active">Contact</a>
       </div>
       <a href="products.html" class="nav__cta">Shop Now</a>
@@ -43,13 +47,16 @@
     </div>
   </nav>
 
-  <div class="nav__mobile" id="mobileMenu" aria-hidden="true">
+  <div class="nav__mobile" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true">
     <a href="index.html"    class="nav__mobile-link">Home</a>
     <a href="about.html"   class="nav__mobile-link">About</a>
     <a href="products.html"class="nav__mobile-link">Products</a>
+    <a href="newsletter.html" class="nav__mobile-link">Newsletter</a>
     <a href="contact.html" class="nav__mobile-link">Contact</a>
-    <div class="nav__mobile-social"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">WhatsApp</a></div>
+    <div class="nav__mobile-social"><a href="#" data-social="instagram">Instagram</a><a href="#" data-social="tiktok">TikTok</a><a href="#" data-wa>WhatsApp</a></div>
   </div>
+
+  <main id="mainContent" tabindex="-1">
 
   <!-- ══ CONTACT HERO ══ -->
   <header class="contact-hero" aria-label="Contact page header">
@@ -81,7 +88,7 @@
 
           <div class="contact-methods">
             <!-- WhatsApp -->
-            <a href="https://wa.me/+27000000000?text=Hi%20Chama's%20Secret!" class="contact-method contact-method--wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+            <a href="#" data-wa class="contact-method contact-method--wa" aria-label="Chat on WhatsApp">
               <div class="contact-method__icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
@@ -89,7 +96,7 @@
               </div>
               <div>
                 <div class="contact-method__label">WhatsApp</div>
-                <div class="contact-method__value">+27 000 000 0000</div>
+                <div class="contact-method__value">Message us anytime — fastest reply</div>
               </div>
             </a>
 
@@ -252,91 +259,7 @@
     </div>
   </section>
 
-  <!-- ══ FAQ ══ -->
-  <section class="contact-faq" aria-label="Frequently asked questions">
-    <div class="container">
-      <div class="contact-faq__header reveal">
-        <div class="section-label">FAQ</div>
-        <h2 class="section-title">Questions We <em>Love</em> Answering</h2>
-      </div>
-
-      <div class="faq-list" id="faqList" role="list">
-
-        <div class="faq-item" role="listitem">
-          <button class="faq-item__question" aria-expanded="false" aria-controls="faq1">
-            How long before I see results?
-            <span class="faq-icon" aria-hidden="true">
-              <svg viewBox="0 0 14 14"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg>
-            </span>
-          </button>
-          <div class="faq-item__answer" id="faq1" aria-hidden="true">
-            <div class="faq-item__answer-inner">Most customers notice improvements in moisture and shine within the first 1–2 weeks. Significant hair growth results are typically visible within 6–8 weeks of consistent use. Remember, healthy hair growth takes time — patience and consistency are key to the best results.</div>
-          </div>
-        </div>
-
-        <div class="faq-item" role="listitem">
-          <button class="faq-item__question" aria-expanded="false" aria-controls="faq2">
-            Are Chama's Secret products suitable for all African hair types?
-            <span class="faq-icon" aria-hidden="true">
-              <svg viewBox="0 0 14 14"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg>
-            </span>
-          </button>
-          <div class="faq-item__answer" id="faq2" aria-hidden="true">
-            <div class="faq-item__answer-inner">Yes! Our products are specifically formulated to work beautifully across all African hair types — from 4A to 4C coils, including relaxed, natural, color-treated and transitioning hair. If you're unsure which product is right for you, send us a message and we'll guide you personally.</div>
-          </div>
-        </div>
-
-        <div class="faq-item" role="listitem">
-          <button class="faq-item__question" aria-expanded="false" aria-controls="faq3">
-            How do I place an order?
-            <span class="faq-icon" aria-hidden="true">
-              <svg viewBox="0 0 14 14"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg>
-            </span>
-          </button>
-          <div class="faq-item__answer" id="faq3" aria-hidden="true">
-            <div class="faq-item__answer-inner">You can place an order by contacting us directly via WhatsApp, email, or the contact form above. Our team will assist you with your order, payment options, and delivery details. We accept EFT, card payments, and other convenient payment methods.</div>
-          </div>
-        </div>
-
-        <div class="faq-item" role="listitem">
-          <button class="faq-item__question" aria-expanded="false" aria-controls="faq4">
-            Do you ship internationally?
-            <span class="faq-icon" aria-hidden="true">
-              <svg viewBox="0 0 14 14"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg>
-            </span>
-          </button>
-          <div class="faq-item__answer" id="faq4" aria-hidden="true">
-            <div class="faq-item__answer-inner">Yes, we ship across Africa and to select international destinations including the UK, USA, Canada, and Europe. Shipping rates and delivery times vary by destination. Contact us for a personalized shipping quote to your location.</div>
-          </div>
-        </div>
-
-        <div class="faq-item" role="listitem">
-          <button class="faq-item__question" aria-expanded="false" aria-controls="faq5">
-            Are your products 100% natural?
-            <span class="faq-icon" aria-hidden="true">
-              <svg viewBox="0 0 14 14"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg>
-            </span>
-          </button>
-          <div class="faq-item__answer" id="faq5" aria-hidden="true">
-            <div class="faq-item__answer-inner">Our products are formulated with a high concentration of natural African botanical ingredients. We never use sulfates, parabens, mineral oils, or harmful synthetic chemicals. All formulas are dermatologically tested and safe for regular use. We are committed to transparency about every ingredient we use.</div>
-          </div>
-        </div>
-
-        <div class="faq-item" role="listitem">
-          <button class="faq-item__question" aria-expanded="false" aria-controls="faq6">
-            Can I become a stockist or brand partner?
-            <span class="faq-icon" aria-hidden="true">
-              <svg viewBox="0 0 14 14"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg>
-            </span>
-          </button>
-          <div class="faq-item__answer" id="faq6" aria-hidden="true">
-            <div class="faq-item__answer-inner">We are actively looking for aligned retail partners, stockists, and brand collaborators across Africa and internationally. If you share our vision for celebrating African beauty, we'd love to connect. Please reach out via the contact form above with "Wholesale / Stockist" as your subject.</div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
+  </main>
 
   <!-- Footer -->
   <footer class="footer" role="contentinfo">
@@ -346,13 +269,13 @@
           <div class="footer__brand-name">Chama's <span>Secret</span></div>
           <p class="footer__tagline">Premium African haircare formulated for growth, moisture and confidence.</p>
           <div class="footer__social">
-            <a href="#" class="footer__social-link" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/></svg></a>
-            <a href="#" class="footer__social-link" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.77 0 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9a6.34 6.34 0 0 0 0 12.68 6.34 6.34 0 0 0 6.34-6.34V9a8.19 8.19 0 0 0 4.79 1.53V7.04a4.85 4.85 0 0 1-1.03-.35z"/></svg></a>
-            <a href="#" class="footer__social-link" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" data-social="instagram" class="footer__social-link" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/></svg></a>
+            <a href="#" data-social="tiktok" class="footer__social-link" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.77 0 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9a6.34 6.34 0 0 0 0 12.68 6.34 6.34 0 0 0 6.34-6.34V9a8.19 8.19 0 0 0 4.79 1.53V7.04a4.85 4.85 0 0 1-1.03-.35z"/></svg></a>
+            <a href="#" data-social="facebook" class="footer__social-link" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
           </div>
         </div>
-        <nav aria-label="Footer links"><div class="footer__heading">Quick Links</div><ul class="footer__links"><li><a href="index.html" class="footer__link">Home</a></li><li><a href="about.html" class="footer__link">About Us</a></li><li><a href="products.html" class="footer__link">Products</a></li><li><a href="contact.html" class="footer__link">Contact</a></li></ul></nav>
-        <nav aria-label="Products"><div class="footer__heading">Products</div><ul class="footer__links"><li><a href="products.html" class="footer__link">Hair Growth Formula</a></li><li><a href="products.html" class="footer__link">Luxury Hair Wash</a></li><li><a href="products.html" class="footer__link">Hair Moisturizer</a></li><li><a href="products.html" class="footer__link">Signature Blend</a></li></ul></nav>
+        <nav aria-label="Footer links"><div class="footer__heading">Quick Links</div><ul class="footer__links"><li><a href="index.html" class="footer__link">Home</a></li><li><a href="about.html" class="footer__link">About Us</a></li><li><a href="products.html" class="footer__link">Products</a></li><li><a href="newsletter.html" class="footer__link">Newsletter</a></li><li><a href="contact.html" class="footer__link">Contact</a></li></ul></nav>
+        <nav aria-label="Products"><div class="footer__heading">Products</div><ul class="footer__links"><li><a href="products.html#growth" class="footer__link">Hair Growth Formula</a></li><li><a href="products.html#moisture" class="footer__link">Hair Moisturizer</a></li><li><a href="products.html#ritual" class="footer__link">The Ritual</a></li></ul></nav>
         <div class="footer__newsletter"><div class="footer__heading">Stay Connected</div><p>Be the first to know about new launches and secrets.</p><form class="footer__form" id="footerNewsletterForm" novalidate><input type="email" class="footer__input" placeholder="Your email address" aria-label="Email" required /><button type="submit" class="footer__submit">Subscribe</button></form></div>
       </div>
       <div class="footer__bottom">
@@ -362,14 +285,16 @@
     </div>
   </footer>
 
-  <a href="https://wa.me/+27000000000" class="wa-float" aria-label="WhatsApp" target="_blank" rel="noopener">
+  <a href="#" data-wa class="wa-float" aria-label="Chat with us on WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
   </a>
 
+  <script src="js/config.js"></script>
   <script src="js/analytics.js"></script>
   <script src="js/main.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/animations.js"></script>
   <script src="js/products.js"></script>
+  <script src="js/whatsapp.js"></script>
 </body>
 </html>
