@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- ══ COMING SOON GUARD — remove this <script> block after the 1 Aug 2026 launch to permanently disable it ══ -->
+  <script src="js/launch-config.js"></script>
+  <script>
+    (function () {
+      var cfg = window.CHAMA_LAUNCH;
+      if (cfg && new Date() < new Date(cfg.LAUNCH_DATE)) {
+        window.location.replace('coming-soon.html');
+      }
+    })();
+  </script>
+  <!-- ══ END COMING SOON GUARD ══ -->
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />

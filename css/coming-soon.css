@@ -1,0 +1,348 @@
+/* ============================================
+   CHAMA'S SECRET — COMING SOON PAGE
+   ============================================ */
+
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+.cs {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 0%, var(--bg-secondary) 0%, var(--bg) 60%);
+  overflow: hidden;
+  padding: var(--sp-16) var(--container-px);
+}
+
+/* ── Ambient background ── */
+.cs__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-base);
+}
+
+.cs__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: var(--z-base);
+}
+
+.cs__glow--1 {
+  width: 560px; height: 560px;
+  top: -12%; left: -10%;
+  background: var(--gold-10);
+  animation: csDrift 18s ease-in-out infinite alternate;
+}
+
+.cs__glow--2 {
+  width: 480px; height: 480px;
+  bottom: -14%; right: -8%;
+  background: var(--gold-05);
+  animation: csDrift 22s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes csDrift {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(40px, 30px) scale(1.08); }
+}
+
+/* ── Content ── */
+.cs__content {
+  position: relative;
+  z-index: var(--z-raised);
+  max-width: 720px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cs__logo {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--white-90);
+  text-decoration: none;
+  animation: csFloat 5s ease-in-out infinite;
+  opacity: 0;
+  animation: csFadeUp var(--dur-slow) var(--ease-out) forwards, csFloat 5s ease-in-out 1s infinite;
+}
+
+.cs__logo span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+@keyframes csFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+.cs__eyebrow {
+  margin-top: var(--sp-10);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-80);
+  opacity: 0;
+  animation: csFadeUp var(--dur-slow) var(--ease-out) 0.15s forwards;
+}
+
+.cs__heading {
+  margin-top: var(--sp-6);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  background: var(--grad-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  animation: csFadeUp var(--dur-slow) var(--ease-out) 0.3s forwards;
+}
+
+.cs__heading em {
+  font-style: italic;
+}
+
+.cs__subheading {
+  margin-top: var(--sp-6);
+  max-width: 560px;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.7;
+  color: var(--white-70);
+  opacity: 0;
+  animation: csFadeUp var(--dur-slow) var(--ease-out) 0.45s forwards;
+}
+
+.cs__note {
+  margin-top: var(--sp-3);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--white-50);
+  opacity: 0;
+  animation: csFadeUp var(--dur-slow) var(--ease-out) 0.55s forwards;
+}
+
+@keyframes csFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Countdown ── */
+.cs__countdown {
+  display: flex;
+  gap: var(--sp-4);
+  margin-top: var(--sp-12);
+  opacity: 0;
+  animation: csFadeUp var(--dur-slow) var(--ease-out) 0.65s forwards;
+}
+
+.cs__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  padding: var(--sp-5) var(--sp-2);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-sm);
+}
+
+.cs__unit-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  font-weight: 500;
+  color: var(--gold-light);
+  font-variant-numeric: tabular-nums;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.cs__unit-value.is-tick {
+  animation: csTick 0.4s var(--ease-out);
+}
+
+@keyframes csTick {
+  0%   { opacity: 0.35; transform: translateY(-6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.cs__unit-label {
+  margin-top: var(--sp-1);
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white-50);
+}
+
+/* ── Newsletter ── */
+.cs__newsletter {
+  margin-top: var(--sp-16);
+  width: 100%;
+  max-width: 460px;
+  opacity: 0;
+  animation: csFadeUp var(--dur-slow) var(--ease-out) 0.8s forwards;
+}
+
+.cs__newsletter-label {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: var(--white-70);
+  margin-bottom: var(--sp-4);
+}
+
+.cs__form {
+  display: flex;
+  gap: var(--sp-3);
+}
+
+.cs__input {
+  flex: 1;
+  padding: 0.9rem 1.2rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--white-90);
+  background: var(--glass-bg);
+  border: 1px solid var(--white-10);
+  border-radius: var(--r-md);
+  outline: none;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.cs__input:focus {
+  border-color: var(--gold-50);
+}
+
+.cs__input::placeholder {
+  color: var(--white-30);
+}
+
+.cs__submit {
+  flex-shrink: 0;
+  padding: 0.9rem 1.6rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  color: var(--black);
+  background: var(--grad-gold);
+  border: none;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.cs__submit:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-gold);
+}
+
+.cs__form-note {
+  margin-top: var(--sp-3);
+  min-height: 1.2em;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--gold-light);
+}
+
+/* ── WhatsApp / social ── */
+.cs__contact {
+  margin-top: var(--sp-12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+  opacity: 0;
+  animation: csFadeUp var(--dur-slow) var(--ease-out) 0.95s forwards;
+}
+
+.cs__wa {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--white-70);
+  text-decoration: none;
+  border-bottom: 1px solid var(--white-10);
+  padding-bottom: 2px;
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.cs__wa:hover {
+  color: var(--gold-light);
+  border-color: var(--gold-50);
+}
+
+.cs__wa svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.cs__social {
+  display: flex;
+  gap: var(--sp-4);
+}
+
+.cs__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--white-10);
+  color: var(--white-50);
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.cs__social-link:hover {
+  color: var(--gold-light);
+  border-color: var(--gold-50);
+  transform: translateY(-2px);
+}
+
+.cs__social-link svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 560px) {
+  .cs__countdown { gap: var(--sp-2); }
+  .cs__unit { width: 68px; padding: var(--sp-4) var(--sp-1); }
+  .cs__form { flex-direction: column; }
+  .cs__submit { width: 100%; }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .cs__logo, .cs__eyebrow, .cs__heading, .cs__subheading, .cs__note,
+  .cs__countdown, .cs__newsletter, .cs__contact, .cs__glow--1, .cs__glow--2 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
