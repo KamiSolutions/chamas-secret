@@ -30,7 +30,7 @@ window.NEWSLETTER_CONFIG = {
      no key required). Dates are shown as written; ISO
      (YYYY-MM-DD) sorts newest-first automatically.
      ════════════════════════════════════════ */
-  SHEET_ID:   'REPLACE_WITH_YOUR_GOOGLE_SHEET_ID',   // ← TODO
+  SHEET_ID:   '1Cd6sT0YjhM88etqlKdcu2XmwhHyd0BIrEDWiA0ne5JA',
   SHEET_NAME: 'Sheet1',
 
   /* Column header → field map (change here if you rename headers). */
